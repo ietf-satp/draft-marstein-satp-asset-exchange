@@ -151,9 +151,9 @@ normative:
     - ins: M. Hargreaves
     - ins: N. Smith
     - ins: V. Ramakrishna
-    date: July 2025
-    target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/
-    title: Secure Asset Transfer (SAT) Interoperability Architecture, IETF, draft-ietf-satp-architecture-08
+    date: September 2026
+    target: https://datatracker.ietf.org/doc/draft-ietf-satp-architecture/10/
+    title: Secure Asset Transfer (SAT) Interoperability Architecture, IETF, draft-ietf-satp-architecture-10
   SATP:
     author:
     - ins: M. Hargreaves
@@ -161,17 +161,18 @@ normative:
     - ins: R. Belchior
     - ins: V. Ramakrishna
     - ins: A. Chiriac
-    date: March 2026
-    target: https://datatracker.ietf.org/doc/draft-ietf-satp-core/13/
-    title: Secure Asset Transfer Protocol (SATP) Core, IETF, draft-ietf-satp-core-13
+    - ins: M. Gfeller
+    date: December 2026
+    target: https://datatracker.ietf.org/doc/draft-ietf-satp-core/18/
+    title: Secure Asset Transfer Protocol (SATP) Core, IETF, draft-ietf-satp-core-18
   SATU:
     author:
     - ins: V. Ramakrishna
     - ins: T. Hardjono
     - ins: C. Liu
-    date: June 2026
-    target: https://datatracker.ietf.org/doc/draft-ietf-satp-usecases/09/
-    title: Secure Asset Transfer (SAT) Use Cases, IETF, draft-ietf-satp-usecases-09
+    date: December 2026
+    target: https://datatracker.ietf.org/doc/draft-ietf-satp-usecases/12/
+    title: Secure Asset Transfer (SAT) Use Cases, IETF, draft-ietf-satp-usecases-12
 
 --- abstract
 

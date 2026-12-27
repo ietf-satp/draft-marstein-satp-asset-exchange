@@ -360,10 +360,10 @@ The initiating gateway G1 must assign (unlock) the asset in network NW1 to the c
 This section describes the transfer initiation stage, where the initiating gateway and the receiving gateway prepare for the start of the asset exchange.
 
 The initiating gateway proposes the set of transfer parameters and asset-related artifacts for the exchange to the receiving gateway.
-The parameters are contained in the Transfer Initiation Claim.
+The parameters are contained in the Transfer Initialization Claim.
 
-The SAE protocol requires two Transfer Initiation Claims, one for each asset involved in the exchange.
-The inclusion of two Transfer Initiation Claims in the proposal signals to the receiving gateway that the session should be conducted using SAEP as opposed to SATP.
+The SAE protocol requires two Transfer Initialization Claims, one for each asset involved in the exchange.
+The inclusion of two Transfer Initialization Claims in the proposal signals to the receiving gateway that the session should be conducted using SAEP as opposed to SATP.
 
 The reader is directed to {{SATP}} for further discussion of Stage-1.
 

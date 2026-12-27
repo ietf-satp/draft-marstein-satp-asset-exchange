@@ -406,31 +406,44 @@ The SAE protocol requires the message transmitted in this step to be formatted a
 
 The parameters of this message consist of the following:
 
-- messageType REQUIRED. It MUST be the value urn:ietf:satp:msgtype:lock-assert-msg.
+- messageType REQUIRED: It MUST be the value urn:ietf:params:satp:core:msgtype:lock-assert-msg.
 
 - sessionId REQUIRED: A unique identifier chosen earlier by the initiating gateway in the Initialization Request Message.
 
 - transferContextId REQUIRED: A unique identifier used to identify the current exchange session at the application layer.
 
-- hashPrevMessage REQUIRED. The hash of the previous message.
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded.
 
-- lockAssertionClaim REQUIRED. The lock assertion claim or statement by the receiving gateway.
+- hashPrevMessage REQUIRED. The hash of the previous message.
 
 - lockAssertionClaimFormat REQUIRED. The format of the claim.
 
-- lockAssertionExpiration REQUIRED. The duration of time of the lock or escrow upon the asset.
+- lockAssertionClaim REQUIRED. The lock assertion claim or statement by the receiving gateway.
+
+- lockAssertionExpiration REQUIRED. The expiration date and time of the lock or escrow upon the asset.
 
 Example:
 
-{\
-  "messageType": "urn:ietf:satp:msgtype:lock-assert-msg",\
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",\
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",\
-  "hashPrevMessage": "8dcc8dc4e6c2c979474b42d24d3747ce4607a92637d1a7b294857ff7288b8e46",\
-  "lockAssertionClaim": {},\
-  "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",\
-  "lockAssertionExpiration": "2024-12-23T23:59:59.999Z",\
-}\
+~~~ json
+{
+  "messageType": "urn:ietf:params:satp:core:msgtype:lock-assert-msg",
+  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
+  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
+  "hashPrevMessage": "b2c3e916703c4ee4494f45bcf52414a2c3edfe54...",
+  "lockAssertionClaimFormat": "LOCK_ASSERTION_CLAIM_FORMAT_1",
+  "lockAssertionClaim": {
+      "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+      "gatewayStaticAddress": "http://satpgateways.exampleoperator.com/d7506c78f906c",
+      "assetNetworkIdentifier": 1234567,
+      "assetTokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "lockStartTime": "2026-11-23T23:59:59Z",
+      "lockDuration": 60,
+      "timestamp": "2026-11-22T23:59:59Z"
+  },
+  "lockAssertionExpiration": "2024-12-23T23:59:59.999Z"
+}
+~~~
 
 ### Commit Final Assertion Message (Commit-Final)
 
@@ -449,28 +462,41 @@ The SAE protocol requires the message transmitted in this step to be formatted a
 
 The parameters of this message consist of the following:
 
-- messageType REQUIRED. It MUST be the value urn:ietf:satp:msgtype:ack-commit-final-msg.
+- messageType REQUIRED. It MUST be the value urn:ietf:params:satp:core:msgtype:ack-commit-final-msg.
 
 - sessionId REQUIRED: A unique identifier chosen earlier by the initiating gateway in the Initialization Request Message.
 
 - transferContextId REQUIRED: A unique identifier used to identify the current exchange session at the application layer.
 
-- hashPrevMessage REQUIRED. The hash of the previous message.
+- tlsUniqueSession OPTIONAL: Channel binding unique session key material, base64 encoded.
 
-- assignmentAssertionClaim REQUIRED. The claim or statement by the initiating gateway that the asset has been assigned by the initiating gateway to the intended beneficiary.
+- hashPrevMessage REQUIRED. The hash of the previous message.
 
 - assignmentAssertionClaimFormat REQUIRED. The format of the claim.
 
+- assignmentAssertionClaim REQUIRED. The claim or statement by the initiating gateway that the asset has been assigned by the initiating gateway to the intended beneficiary.
+
 Example:
 
-{\
-  "messageType": "urn:ietf:satp:msgtype:ack-commit-final-msg",\
-  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",\
-  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",\
-  "hashPrevMessage": "b92f13007216c58f2b51a8621599c3aef6527b02c8284e90c6a54a181d898e02",\
-  "assignmentAssertionClaim": {},\
-  "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",\
-}\
+~~~ json
+{
+  "messageType": "urn:ietf:params:satp:core:msgtype:ack-commit-final-msg",
+  "sessionId": "d66a567c-11f2-4729-a0e9-17ce1faf47c1",
+  "transferContextId": "89e04e71-bba2-4363-933c-262f42ec07a0",
+  "tlsUniqueSession": "Sovek_fCDVGmKeS4MBHH-oLZED5k-JGyxeAyGpfUvI8",
+  "hashPrevMessage": "9c8f07c22ccf6888fc0306fee0799325efb87dfd53...",
+  "assignmentAssertionClaimFormat": "ASSIGNMENT_ASSERTION_CLAIM_FORMAT_1",
+  "assignmentAssertionClaim": {
+      "gatewayIdentifier": "87e04e71-bba2-4363-933c-262f42ec07a0",
+      "gatewayStaticAddress": "http://satpgateways.remoteoperator.com/D4a2e9Eb",
+      "assetNetworkIdentifier": 777888999,
+      "assetTokenAddress": "0x7f3a9c2e5b1d4086a2c4e8f19b3d5a7c6e0f2b48",
+      "beneficiaryAddress": "0x02f136a1624ea426b1b5b8cbcb09b90b369442287019fe0cc7799a584a94a2f570",
+      "assignmentTime": "2026-11-20T23:59:59Z",
+      "timestamp": "2026-11-22T23:59:59Z"
+  }
+}
+~~~
 
 ### Commit-Final Acknowledgement Receipt Message (ACK-Final-Receipt)
 

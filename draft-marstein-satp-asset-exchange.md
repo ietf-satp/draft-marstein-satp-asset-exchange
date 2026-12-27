@@ -378,7 +378,7 @@ The reader is directed to {{SATP}} for further discussion of Stage-2.
 ## Commitment Preparation and Finalization (Stage 3)
 
 {: #saep-stage3}
-This section describes the exchange commitment agreement between the client (initiating gateway) and the server (receiving gateway).
+This section describes the exchange commitment agreement between the initiating gateway and the receiving gateway.
 
 This stage must be completed within the time specified in the lockAssertionExpiration value in the lock-assertion or commit ready message, whichever is shortest.
 
@@ -387,7 +387,7 @@ The reader is directed to {{SATP}} for further discussion of required HTTP endpo
 ### Commit Preparation Message (Commit-Prepare)
 
 {: #saep-commit-preparation-message}
-The purpose of this message is for the client to indicate its readiness to begin the commitment of the exchange.
+The purpose of this message is for the initiating gateway to indicate its readiness to begin the commitment of the exchange.
 In response to this message, the receiving gateway must lock or otherwise disable the asset in network NW2.
 
 The reader is directed to {{SATP}} for further discussion of the Commit Preparation Message.
@@ -395,12 +395,12 @@ The reader is directed to {{SATP}} for further discussion of the Commit Preparat
 ### Commit Ready Message (Commit-Ready)
 
 {: #saep-commit-ready}
-The purpose of this message is for the server to indicate to the client that the server has locked or otherwise disabled the asset in network NW2 and that the server is ready to proceed to the next step.
+The purpose of this message is for the receiving gateway to indicate to the initiating gateway that the receiving gateway has locked or otherwise disabled the asset in network NW2 and that the receiving gateway is ready to proceed to the next step.
 In response to this message, the initiating gateway can perform the assignment of the asset in network NW1 to its designated beneficiary.
 
-This message is sent from the server to the Commit Ready Endpoint at the client.
+This message is sent from the receiving gateway to the Commit Ready Endpoint at the initiating gateway.
 
-The message must be signed by the server.
+The message must be signed by the receiving gateway.
 
 The SAE protocol requires the message transmitted in this step to be formatted as a lock-assert-msg instead of following the commit-ready-msg format specified for this step in SATP.
 
@@ -408,13 +408,13 @@ The parameters of this message consist of the following:
 
 - messageType REQUIRED. It MUST be the value urn:ietf:satp:msgtype:lock-assert-msg.
 
-- sessionId REQUIRED: A unique identifier chosen earlier by client in the Initialization Request Message.
+- sessionId REQUIRED: A unique identifier chosen earlier by the initiating gateway in the Initialization Request Message.
 
 - transferContextId REQUIRED: A unique identifier used to identify the current exchange session at the application layer.
 
 - hashPrevMessage REQUIRED. The hash of the previous message.
 
-- lockAssertionClaim REQUIRED. The lock assertion claim or statement by the server.
+- lockAssertionClaim REQUIRED. The lock assertion claim or statement by the receiving gateway.
 
 - lockAssertionClaimFormat REQUIRED. The format of the claim.
 
@@ -436,14 +436,14 @@ Example:
 
 {: #saep-commit-final-message}
 
-The purpose of this message is for the client to indicate to the server that the client (initiating gateway) has completed the assignment of the asset in network NW1.
+The purpose of this message is for the initiating gateway to indicate to the receiving gateway that the initiating gateway has completed the assignment of the asset in network NW1.
 
-The message must contain a standalone claim related to the assignment of the asset by the client.
-The standalone claim must be signed by the client.
+The message must contain a standalone claim related to the assignment of the asset by the initiating gateway.
+The standalone claim must be signed by the initiating gateway.
 
-This message is sent from the client to the Commit Final Assertion Endpoint at the server.
+This message is sent from the initiating gateway to the Commit Final Assertion Endpoint at the receiving gateway.
 
-The message must be signed by the client.
+The message must be signed by the initiating gateway.
 
 The SAE protocol requires the message transmitted in this step to be formatted as an ack-commit-final-msg instead of following the commit-final-msg format specified for this step in SATP.
 
@@ -451,13 +451,13 @@ The parameters of this message consist of the following:
 
 - messageType REQUIRED. It MUST be the value urn:ietf:satp:msgtype:ack-commit-final-msg.
 
-- sessionId REQUIRED: A unique identifier chosen earlier by the client in the Initialization Request Message.
+- sessionId REQUIRED: A unique identifier chosen earlier by the initiating gateway in the Initialization Request Message.
 
 - transferContextId REQUIRED: A unique identifier used to identify the current exchange session at the application layer.
 
 - hashPrevMessage REQUIRED. The hash of the previous message.
 
-- assignmentAssertionClaim REQUIRED. The claim or statement by the client that the asset has been assigned by the client to the intended beneficiary.
+- assignmentAssertionClaim REQUIRED. The claim or statement by the initiating gateway that the asset has been assigned by the initiating gateway to the intended beneficiary.
 
 - assignmentAssertionClaimFormat REQUIRED. The format of the claim.
 
@@ -476,7 +476,7 @@ Example:
 
 {: #saep-final-ack}
 
-The purpose of this message is to indicate to the client that the server has completed the assignment of the asset to the intended beneficiary in network NW2.
+The purpose of this message is to indicate to the initiating gateway that the receiving gateway has completed the assignment of the asset to the intended beneficiary in network NW2.
 
 The reader is directed to {{SATP}} for further discussion of the Commit-Final Acknowledgement Receipt Message.
 
@@ -484,7 +484,7 @@ The reader is directed to {{SATP}} for further discussion of the Commit-Final Ac
 
 {: #saep-transfer-complete-message}
 
-The purpose of this message is for the client to indicate to the server that the asset exchange session (identified by sessionId) has been completed and no further messages are to be expected from the client in regards to this transfer instance.
+The purpose of this message is for the initiating gateway to indicate to the receiving gateway that the asset exchange session (identified by sessionId) has been completed and no further messages are to be expected from the initiating gateway in regards to this transfer instance.
 
 The reader is directed to {{SATP}} for further discussion of the Transfer Complete Message.
 

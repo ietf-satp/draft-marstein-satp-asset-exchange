@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-27T04:45:53.733128+00:00",
+  "timestamp": "2026-12-29T06:17:28.566497+00:00",
   "repo": "ietf-satp/draft-marstein-satp-asset-exchange",
   "labels": [
     {
@@ -215,6 +215,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 5,
+      "id": "PR_kwDOPdSz588AAAABarpxtg",
+      "title": "Update message params and remove client terminology",
+      "url": "https://github.com/ietf-satp/draft-marstein-satp-asset-exchange/pull/5",
+      "state": "OPEN",
+      "author": "kemarstein",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-27T21:03:29Z",
+      "updatedAt": "2026-12-27T21:07:46Z",
+      "baseRepository": "ietf-satp/draft-marstein-satp-asset-exchange",
+      "baseRefName": "main",
+      "baseRefOid": "19ba84926acfe714fbbc61c9e542002be58d39bd",
+      "headRepository": "ietf-satp/draft-marstein-satp-asset-exchange",
+      "headRefName": "draft-1-update-2",
+      "headRefOid": "decdbc7e65ed20a47e12e4b0b813c1af1209030d",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }

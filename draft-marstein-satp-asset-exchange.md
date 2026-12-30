@@ -217,6 +217,10 @@ The following are some terminology used in the current document. We borrow termi
 
 - Asset exchange: A fail-safe process of exchanging (or swapping) assets held by a pair of owners, each asset being maintained in a different network, with the two in-network transfers occurring as a single atomic action.
 
+- Initiating gateway: The gateway that sends the initial request to initiate an asset exchange session.
+
+- Receiving gateway: The gateway that is the recipient of the initial request to initiate an asset exchange session.
+
 # The Secure Asset Exchange Protocol
 
 {: #saep-protocol}

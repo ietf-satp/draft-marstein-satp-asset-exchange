@@ -5,11 +5,11 @@
 Secure Asset Transfer Protocol                               K. Marstein
 Internet-Draft                                                  Cathmere
 Intended status: Informational                                A. Chiriac
-Expires: 30 June 2027                                           L. Riley
+Expires: 3 July 2027                                            L. Riley
                                                            Quant Network
                                                           V. Ramakrishna
                                                             IBM Research
-                                                        27 December 2026
+                                                        30 December 2026
 
 
                      Secure Asset Exchange Protocol
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 June 2027.
+   This Internet-Draft will expire on 3 July 2027.
 
 Copyright Notice
 
@@ -161,6 +161,12 @@ Table of Contents
       assets held by a pair of owners, each asset being maintained in a
       different network, with the two in-network transfers occurring as
       a single atomic action.
+
+   *  Initiating gateway: The gateway that sends the initial request to
+      initiate an asset exchange session.
+
+   *  Receiving gateway: The gateway that is the recipient of the
+      initial request to initiate an asset exchange session.
 
 3.  The Secure Asset Exchange Protocol
 

@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-29T06:17:28.566497+00:00",
+  "timestamp": "2026-12-31T05:26:20.289693+00:00",
   "repo": "ietf-satp/draft-marstein-satp-asset-exchange",
   "labels": [
     {
@@ -221,26 +221,57 @@
       "id": "PR_kwDOPdSz588AAAABarpxtg",
       "title": "Update message params and remove client terminology",
       "url": "https://github.com/ietf-satp/draft-marstein-satp-asset-exchange/pull/5",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "kemarstein",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-27T21:03:29Z",
-      "updatedAt": "2026-12-27T21:07:46Z",
+      "updatedAt": "2026-12-30T14:05:34Z",
       "baseRepository": "ietf-satp/draft-marstein-satp-asset-exchange",
       "baseRefName": "main",
       "baseRefOid": "19ba84926acfe714fbbc61c9e542002be58d39bd",
       "headRepository": "ietf-satp/draft-marstein-satp-asset-exchange",
       "headRefName": "draft-1-update-2",
-      "headRefOid": "decdbc7e65ed20a47e12e4b0b813c1af1209030d",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
-      "reviews": []
+      "headRefOid": "a6023cad8cd6ef5571c9ffd51ff44f4970e5e496",
+      "closedAt": "2026-12-30T14:05:26Z",
+      "mergedAt": "2026-12-30T14:05:26Z",
+      "mergedBy": "VRamakrishna",
+      "mergeCommit": {
+        "oid": "462b701441bc7afb3b7e7972727d598222aa7c19"
+      },
+      "comments": [
+        {
+          "author": "VRamakrishna",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@kemarstein Changes look good to me but can you define \"initiating gateway\" and \"receiving gateway\" in the Terminology section so their meanings and roles in the exchange are clear? I'll approve once you add this.",
+          "createdAt": "2026-12-29T14:32:53Z",
+          "updatedAt": "2026-12-29T14:32:53Z"
+        },
+        {
+          "author": "kemarstein",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> @kemarstein Changes look good to me but can you define \"initiating gateway\" and \"receiving gateway\" in the Terminology section so their meanings and roles in the exchange are clear? I'll approve once you add this.\r\n\r\n@VRamakrishna Good point. Addressed in the latest commit",
+          "createdAt": "2026-12-30T13:56:06Z",
+          "updatedAt": "2026-12-30T13:56:06Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOPdSz588AAAABhxYgtA",
+          "commit": {
+            "abbreviatedOid": "a6023ca"
+          },
+          "author": "VRamakrishna",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "LGTM",
+          "createdAt": "2026-12-30T14:05:07Z",
+          "updatedAt": "2026-12-30T14:05:07Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
